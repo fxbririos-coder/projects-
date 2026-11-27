@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conectados de Verdad | Energía Solar, Conectividad y Educación Rural ESG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              amber: '#F59E0B',
+              amberDark: '#D97706',
+              surface: '#F8FAFC',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+            'glow': '0 0 25px rgba(16, 185, 129, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+ 
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    
+    input[type="range"].esg-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+
+    input[type="range"].esg-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].esg-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #059669;
+    }
+
+    input[type="range"].esg-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  
+  
+  
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        
+        <a href="#propuesta" class="flex items-center gap-3 group">
+          <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-amber-400 shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+            <span class="absolute -bottom-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white ring-2 ring-white">
+              <i data-lucide="wifi" class="w-2.5 h-2.5"></i>
+            </span>
+          </div>
+          <div>
+            <span class="font-heading font-extrabold text-lg tracking-tight text-slate-900 block leading-none">
+              Conectados <span class="text-emerald-600">de Verdad</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">Ecosistema Rural ESG</span>
+          </div>
+        </a>
+
+        
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#propuesta" class="hover:text-emerald-600 transition-colors">Propuesta de Valor</a>
+          <a href="#dashboard-esg" class="hover:text-emerald-600 transition-colors">Dashboard ESG</a>
+          <a href="#app-docente" class="hover:text-emerald-600 transition-colors">App Docente (Demo)</a>
+          <a href="#calculadora-esg" class="hover:text-emerald-600 transition-colors">Calculadora de Inversión</a>
+          <a href="#validacion-roadmap" class="hover:text-emerald-600 transition-colors">Validación y Roadmap</a>
+        </nav>
+
+        
+        <div class="flex items-center gap-3">
+          <button onclick="openAllianceModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm hover:shadow-glow transition-all cursor-pointer">
+            <i data-lucide="handshake" class="w-4 h-4"></i>
+            <span>Ser Aliado ESG</span>
+          </button>
+
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col space-y-2 text-sm font-medium text-slate-700">
+          <a href="#propuesta" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-slate-100">Propuesta de Valor</a>
+          <a href="#dashboard-esg" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-slate-100">Dashboard ESG</a>
+          <a href="#app-docente" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-slate-100">App Docente (Demo)</a>
+          <a href="#calculadora-esg" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-slate-100">Calculadora de Inversión</a>
+          <a href="#validacion-roadmap" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-slate-100">Validación y Roadmap</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  
+  
+  <section id="propuesta" class="relative overflow-hidden bg-slate-900 text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+    
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Piloto Rural 6 Meses • 10 Escuelas • Impacto ESG Medible</span>
+        </div>
+
+        
+        <h1 class="font-heading text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-white mb-6">
+          Conectividad real, energía limpia y educación continua donde más se necesita
+        </h1>
+
+        
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+          Transformamos antenas satelitales subutilizadas en aulas digitales activas. Combinamos <strong class="text-amber-400 font-semibold">infraestructura solar fotovoltaica autónoma</strong>, una <strong class="text-emerald-400 font-semibold">App Móvil Offline-First</strong> para docentes rurales y un <strong class="text-white font-semibold">Portal Web ESG</strong> con telemetría auditada en tiempo real para inversionistas.
+        </p>
+
+        
+        <div class="flex flex-col sm:flex-row gap-4 mb-14">
+          <a href="#dashboard-esg" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            <span>Explorar Dashboard ESG</span>
+          </a>
+          <a href="#app-docente" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm sm:text-base transition-all">
+            <i data-lucide="smartphone" class="w-5 h-5 text-amber-400"></i>
+            <span>Probar App Docente</span>
+          </a>
+        </div>
+      </div>
+
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-slate-800/75 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-5 hover:border-amber-400/50 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </span>
+            <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full">Respaldo LiFePO4</span>
+          </div>
+          <p class="font-heading text-3xl font-extrabold text-white">95%</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Disponibilidad Energética</p>
+        </div>
+
+        <div class="bg-slate-800/75 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-5 hover:border-emerald-400/50 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </span>
+            <span class="text-xs font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">≥ 3 veces/sem</span>
+          </div>
+          <p class="font-heading text-3xl font-extrabold text-white">80%</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Uso Pedagógico Semanal</p>
+        </div>
+
+        <div class="bg-slate-800/75 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-5 hover:border-sky-400/50 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="p-2 rounded-lg bg-sky-500/15 text-sky-400">
+              <i data-lucide="school" class="w-5 h-5"></i>
+            </span>
+            <span class="text-xs font-semibold text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-full">Zona Altoandina/Rural</span>
+          </div>
+          <p class="font-heading text-3xl font-extrabold text-white">10 Escuelas</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Escuelas Rurales Piloto</p>
+        </div>
+
+        <div class="bg-slate-800/75 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-5 hover:border-purple-400/50 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="p-2 rounded-lg bg-purple-500/15 text-purple-400">
+              <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+            </span>
+            <span class="text-xs font-semibold text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full">Hitos 40/30/30</span>
+          </div>
+          <p class="font-heading text-3xl font-extrabold text-white">6 Meses</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Ejecución Auditada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  
+  <section id="dashboard-esg" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="inline-flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider bg-emerald-100/80 px-3 py-1 rounded-full mb-3">
+          <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+          <span>Pilar 1 • Telemetría para Inversionistas</span>
+        </div>
+        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900">
+          Dashboard Web ESG en Tiempo Real
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+          Monitoreo transparente de continuidad energética fotovoltaica, aprovechamiento pedagógico en aula y reducción de huella de carbono por institución educativa.
+        </p>
+      </div>
+
+      
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative">
+          <label for="school-selector" class="sr-only">Seleccionar vista de escuela</label>
+          <select id="school-selector" onchange="updateDashboardView(this.value)" class="w-full sm:w-72 appearance-none bg-white border border-slate-300 rounded-xl px-4 py-3 pr-10 text-sm font-semibold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+            <option value="all">Consolidado Piloto (10 Escuelas)</option>
+            <option value="quives">I.E. Santa Rosa de Quives</option>
+            <option value="casta">I.E. San Pedro de Casta</option>
+            <option value="huancaya">I.E. Huancaya</option>
+            <option value="laraos">I.E. Laraos</option>
+            <option value="sanmateo">I.E. San Mateo</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <button onclick="openEsgReportModal()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer">
+          <i data-lucide="file-down" class="w-4 h-4 text-emerald-400"></i>
+          <span>Exportar Reporte ESG (PDF/CSV)</span>
+        </button>
+      </div>
+    </div>
+
+    
+    <div id="school-pills" class="flex flex-wrap gap-2 mb-8">
+      <button data-school="all" onclick="selectSchoolPill('all')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-all cursor-pointer">
+        Consolidado (10)
+      </button>
+      <button data-school="quives" onclick="selectSchoolPill('quives')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+        I.E. Santa Rosa de Quives
+      </button>
+      <button data-school="casta" onclick="selectSchoolPill('casta')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+        I.E. San Pedro de Casta
+      </button>
+      <button data-school="huancaya" onclick="selectSchoolPill('huancaya')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+        I.E. Huancaya
+      </button>
+      <button data-school="laraos" onclick="selectSchoolPill('laraos')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+        I.E. Laraos
+      </button>
+      <button data-school="sanmateo" onclick="selectSchoolPill('sanmateo')" class="school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer">
+        I.E. San Mateo
+      </button>
+    </div>
+
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft">
+        <div class="flex items-center justify-between mb-4">
+          <div class="p-2.5 rounded-xl bg-amber-50 text-amber-600">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Óptimo (Meta ≥95%)
+          </span>
+        </div>
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Disponibilidad Energética Solar</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <h3 id="kpi-energy" class="font-heading text-3xl font-extrabold text-slate-900">96.4%</h3>
+          <span class="text-xs font-semibold text-emerald-600">+1.4% vs meta</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden">
+          <div id="kpi-energy-bar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 96.4%"></div>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft">
+        <div class="flex items-center justify-between mb-4">
+          <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Meta ≥80%
+          </span>
+        </div>
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Uso Pedagógico Semanal</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <h3 id="kpi-pedagogical" class="font-heading text-3xl font-extrabold text-slate-900">84.2%</h3>
+          <span id="kpi-pedagogical-trend" class="text-xs font-semibold text-emerald-600">+4.2% vs meta</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden">
+          <div id="kpi-pedagogical-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 84.2%"></div>
+        </div>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft">
+        <div class="flex items-center justify-between mb-4">
+          <div class="p-2.5 rounded-xl bg-slate-100 text-slate-800">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <span id="kpi-teachers-badge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">
+            18 Docentes Certificados
+          </span>
+        </div>
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Estudiantes Beneficiados</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <h3 id="kpi-students" class="font-heading text-3xl font-extrabold text-slate-900">264</h3>
+          <span class="text-xs font-medium text-slate-500">alumnos activos</span>
+        </div>
+        <p id="kpi-beneficiaries-sub" class="text-xs text-slate-500 mt-3.5">
+          100% de docentes rurales con App Offline activa
+        </p>
+      </div>
+
+      
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft">
+        <div class="flex items-center justify-between mb-4">
+          <div class="p-2.5 rounded-xl bg-teal-50 text-teal-600">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
+            Impacto Ambiental
+          </span>
+        </div>
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">CO₂ Evitado y Continuidad</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <h3 id="kpi-co2" class="font-heading text-3xl font-extrabold text-slate-900">4.8 t</h3>
+          <span id="kpi-hours" class="text-xs font-semibold text-teal-600">• 1,420 hrs clase</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-3.5">
+          Sustitución de grupos electrógenos a diésel/gasolina
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-slate-900">Evolución Mensual del Piloto (Mes 1 – Mes 6)</h3>
+            <p id="chart-subtitle" class="text-xs text-slate-500">Vista: Consolidado Piloto (10 Escuelas Rurales)</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-amber-600">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Energía Solar (%)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-600">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Uso Pedagógico (%)
+            </span>
+          </div>
+        </div>
+        <div class="relative w-full h-72">
+          <canvas id="esgEvolutionChart"></canvas>
+        </div>
+      </div>
+
+      
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-heading text-lg font-bold text-slate-900">Estado de Nodos Escolares</h3>
+            <p class="text-xs text-slate-500">Telemetría MQTT / Sincronización diferida</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> En vivo
+          </span>
+        </div>
+
+        <div class="overflow-x-auto flex-grow">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="pb-3">Institución</th>
+                <th class="pb-3">Estado Red / Batería</th>
+                <th class="pb-3 text-right">Uso/Sem</th>
+              </tr>
+            </thead>
+            <tbody id="schools-table-body" class="divide-y divide-slate-100 text-sm">
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  
+  <section id="app-docente" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 text-amber-700 font-bold text-xs uppercase tracking-wider bg-amber-100/80 px-3 py-1 rounded-full mb-3">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>Pilar 2 • Diseño Conductual Centrado en el Docente</span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">
+            App Móvil Offline-First: Diseñada para funcionar incluso cuando cae la señal
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+            Los docentes rurales enfrentan intermitencia de señal y temor a averiar equipos costosos. Prueba directamente el simulador interactivo de la derecha: alterna entre <strong class="text-slate-900">Modo Offline</strong> y <strong class="text-emerald-600">Conectado</strong>, dicta una lección o envía un reporte técnico.
+          </p>
+
+          <div class="space-y-5">
+            
+            <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+              <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="wifi-off" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">1. Operación 100% Sin Internet (Offline-First)</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Las micro-cápsulas pedagógicas de 3 minutos y fichas multigrado viven almacenadas localmente en el teléfono. El avance se guarda en SQLite y se sincroniza automáticamente cuando vuelve el enlace satelital.
+                </p>
+              </div>
+            </div>
+
+            
+            <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 transition-colors">
+              <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-sm">
+                <i data-lucide="battery-charging" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">2. Respaldo Energético Solar Integrado</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Lectura directa del controlador MPPT y batería de litio LiFePO4 mediante enlace local. Traduce voltajes técnicos en un semáforo intuitivo con horas exactas de autonomía escolar.
+                </p>
+              </div>
+            </div>
+
+            
+            <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-slate-400 transition-colors">
+              <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="wrench" class="w-5 h-5 text-emerald-400"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">3. Soporte Técnico Remoto en 1 Clic</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Si la antena pierde conexión, el docente reporta la falla en segundos: la app la encola localmente y la despacha vía SMS ligero o sincronización automática en cuanto detecta red.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="lg:col-span-6 flex flex-col items-center">
+          
+          <div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Simulador Interactivo • Haz clic dentro de la pantalla</span>
+          </div>
+
+          
+          <div class="w-full max-w-[360px] bg-slate-900 rounded-[44px] p-3 shadow-2xl border-4 border-slate-800 relative">
+            
+            <div class="w-28 h-5 bg-slate-950 rounded-full mx-auto mb-2 flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-slate-700"></div>
+            </div>
+
+            
+            <div class="bg-slate-50 rounded-[32px] overflow-hidden flex flex-col h-[610px] border border-slate-700/40 relative">
+              
+              <div class="bg-slate-900 text-white px-4 pt-3 pb-3.5">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+                  <span>09:45 AM • I.E. Quives</span>
+                  <span id="phone-queued-indicator" class="hidden text-amber-400 font-semibold">
+                    <i data-lucide="clock" class="w-3 h-3 inline"></i> <span id="phone-queue-count">0</span> en cola
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-heading font-bold text-sm leading-tight">Hola, Prof. Lucía</p>
+                    <p class="text-[11px] text-slate-300">Clases esta semana: <strong id="phone-classes-count" class="text-emerald-400">3</strong>/5</p>
+                  </div>
+
+                  
+                  <button id="connectivity-toggle" onclick="togglePhoneConnectivity()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition-all cursor-pointer">
+                    <span id="conn-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="conn-label">Modo Offline</span>
+                    <i data-lucide="refresh-cw" class="w-3 h-3 ml-0.5 opacity-80"></i>
+                  </button>
+                </div>
+              </div>
+
+              
+              <div id="phone-toast" class="hidden mx-3 mt-2.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 text-white shadow-md animate-toast flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                <span id="phone-toast-msg">Guardado localmente en dispositivo.</span>
+              </div>
+
+              
+              <div id="phone-screen-content" class="flex-grow overflow-y-auto phone-scroll p-3.5 space-y-3">
+                
+              </div>
+
+              
+              <div class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-3 gap-1">
+                <button onclick="switchPhoneTab('clases')" id="tab-btn-clases" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold text-[11px] transition-colors cursor-pointer">
+                  <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i>
+                  <span>Mis Clases</span>
+                </button>
+                <button onclick="switchPhoneTab('energia')" id="tab-btn-energia" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:bg-slate-100 font-semibold text-[11px] transition-colors cursor-pointer">
+                  <i data-lucide="zap" class="w-4 h-4 mb-0.5"></i>
+                  <span>Energía</span>
+                </button>
+                <button onclick="switchPhoneTab('soporte')" id="tab-btn-soporte" class="phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:bg-slate-100 font-semibold text-[11px] transition-colors relative cursor-pointer">
+                  <i data-lucide="life-buoy" class="w-4 h-4 mb-0.5"></i>
+                  <span>Soporte</span>
+                  <span id="support-badge-dot" class="hidden absolute top-1.5 right-6 w-2 h-2 rounded-full bg-amber-500"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  
+  <section id="calculadora-esg" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="inline-flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider bg-emerald-100/80 px-3 py-1 rounded-full mb-3">
+        <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+        <span>Modelo Financiero Transparente</span>
+      </div>
+      <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900">
+        Inversión, Escalabilidad y Calculadora de Impacto ESG
+      </h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">
+        Estructura presupuestal auditada para el piloto de 6 meses en 10 escuelas rurales ($28,000 USD total, desembolsable en hitos verificables 40% / 30% / 30%). Simula tu nivel de patrocinio corporativo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-soft flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Presupuesto Integral Piloto</span>
+              <h3 class="font-heading text-2xl font-extrabold text-slate-900 mt-0.5">$28,000 USD</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              $2,800 / escuela
+            </span>
+          </div>
+
+          
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1.5">
+                <span class="text-slate-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-amber-500"></span> Infraestructura Solar y Respaldo
+                </span>
+                <span class="text-slate-900 font-bold">45% ($12,600)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-amber-500 h-full rounded-full" style="width: 45%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">10 kits fotovoltaicos autónomos con baterías LiFePO4 e inversores.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1.5">
+                <span class="text-slate-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-emerald-500"></span> Plataforma Offline-First y Portal ESG
+                </span>
+                <span class="text-slate-900 font-bold">25% ($7,000)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full" style="width: 25%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">App móvil Android, pasarela SMS de contingencia y Dashboard ESG.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1.5">
+                <span class="text-slate-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-slate-800"></span> Capacitación Docente y Soporte Remoto
+                </span>
+                <span class="text-slate-900 font-bold">18% ($5,040)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-slate-800 h-full rounded-full" style="width: 18%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Acompañamiento pedagógico multigrado y mesa técnica 6 meses.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-1.5">
+                <span class="text-slate-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-teal-500"></span> Monitoreo y Evaluación de Impacto
+                </span>
+                <span class="text-slate-900 font-bold">12% ($3,360)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="bg-teal-500 h-full rounded-full" style="width: 12%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Auditoría de KPIs educativos, reportes ESG y logística UGEL.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-slate-100 bg-slate-50 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 sm:px-8 rounded-b-2xl">
+          <div class="flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong class="text-slate-900">Desembolso sin riesgo por hitos:</strong> 40% al inicio (compra solar), 30% al Mes 3 (verificación operativa) y 30% al Mes 6 (auditoría de uso pedagógico).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Simulador de Patrocinio Corporativo</span>
+              <h3 class="font-heading text-2xl font-extrabold text-white mt-0.5">Calculadora de Impacto ESG</h3>
+            </div>
+            
+            <span id="calc-tier-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span id="calc-tier-name">Socio Fundador Piloto</span>
+            </span>
+          </div>
+
+          
+          <div class="mb-6">
+            <p class="text-xs font-medium text-slate-400 mb-2.5">Selecciona un paquete de financiamiento o ajusta el deslizador:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button onclick="setCalculatorSchools(8, 21500)" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all cursor-pointer">
+                <span class="block text-[11px] text-slate-400 font-semibold">Piloto Base (8 Esc.)</span>
+                <span class="font-heading font-bold text-sm text-white">$21,500 USD</span>
+              </button>
+              <button onclick="setCalculatorSchools(10, 23500)" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/50 text-left transition-all cursor-pointer">
+                <span class="block text-[11px] text-emerald-400 font-semibold">Acuerdo Objetivo (10 Esc.)</span>
+                <span class="font-heading font-bold text-sm text-white">$23,500 USD</span>
+              </button>
+              <button onclick="setCalculatorSchools(10, 28000)" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-left transition-all cursor-pointer">
+                <span class="block text-[11px] text-amber-400 font-semibold">Piloto Completo + Exp.</span>
+                <span class="font-heading font-bold text-sm text-white">$28,000 USD</span>
+              </button>
+            </div>
+          </div>
+
+          
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <label for="schools-slider" class="text-sm font-semibold text-slate-200">
+                Escuelas rurales apadrinadas (6 meses):
+              </label>
+              <span id="calc-schools-display" class="font-heading text-2xl font-extrabold text-emerald-400">10 Escuelas</span>
+            </div>
+            <input id="schools-slider" type="range" min="1" max="10" value="10" oninput="handleSliderChange(this.value)" class="esg-slider" />
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium mt-2">
+              <span>1 Escuela ($2,800)</span>
+              <span>5 Escuelas ($14,000)</span>
+              <span>10 Escuelas ($28,000)</span>
+            </div>
+          </div>
+
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-8">
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4">
+              <span class="text-[11px] text-slate-400 font-medium block">Inversión Estimada</span>
+              <span id="calc-investment" class="font-heading text-xl sm:text-2xl font-extrabold text-white mt-1 block">$28,000</span>
+              <span class="text-[11px] text-emerald-400 font-medium">USD (6 meses)</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4">
+              <span class="text-[11px] text-slate-400 font-medium block">Escuelas Activas</span>
+              <span id="calc-schools-card" class="font-heading text-xl sm:text-2xl font-extrabold text-amber-400 mt-1 block">10</span>
+              <span class="text-[11px] text-slate-400 font-medium">Kits LiFePO4</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4">
+              <span class="text-[11px] text-slate-400 font-medium block">Estudiantes</span>
+              <span id="calc-students" class="font-heading text-xl sm:text-2xl font-extrabold text-white mt-1 block">264</span>
+              <span class="text-[11px] text-slate-400 font-medium">Impacto directo</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4">
+              <span class="text-[11px] text-slate-400 font-medium block">CO₂ Reducido</span>
+              <span id="calc-co2" class="font-heading text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 block">4.80 t</span>
+              <span class="text-[11px] text-slate-400 font-medium">Huella evitada</span>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-800">
+          <p id="calc-perk-text" class="text-xs text-slate-300">
+            Incluye <strong class="text-white">Dashboard ESG Marca Blanca</strong> + Derecho preferente Fase 2 (50 escuelas).
+          </p>
+          <button onclick="openPrefilledAllianceModal()" class="w-full sm:w-auto flex-shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-lg transition-all cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Solicitar Propuesta Personalizada</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  
+  <section id="validacion-roadmap" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-20">
+        <div class="max-w-3xl mb-10">
+          <div class="inline-flex items-center gap-2 text-slate-700 font-bold text-xs uppercase tracking-wider bg-slate-100 px-3 py-1 rounded-full mb-3">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Evidencia Empírica • n = 18 Participantes</span>
+          </div>
+          <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900">
+            Validación en Campo con Docentes y Especialistas
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Contrastamos nuestra propuesta mediante encuestas estructuradas a <strong class="text-slate-900">12 docentes rurales</strong> (Ucayali, Loreto y sierra de Lima) y entrevistas a <strong class="text-slate-900">6 especialistas en inversión de impacto</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-6 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/80">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-heading font-bold text-slate-900 text-sm sm:text-base">
+                  1. Prioridad en respaldo energético solar autónomo
+                </span>
+                <span class="font-heading font-extrabold text-xl text-amber-600">100%</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bg-amber-500 h-full rounded-full" style="width: 100%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">12 de 12 docentes confirman que los cortes del generador comunal paralizan el uso de antenas.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-heading font-bold text-slate-900 text-sm sm:text-base">
+                  2. Necesidad de materiales pedagógicos offline listos para usar
+                </span>
+                <span class="font-heading font-extrabold text-xl text-emerald-600">92%</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full" style="width: 92%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">11 de 12 docentes prefieren cápsulas prácticas de 3 minutos descargadas en su celular.</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-heading font-bold text-slate-900 text-sm sm:text-base">
+                  3. Valoración de soporte técnico remoto simple en 1 clic
+                </span>
+                <span class="font-heading font-extrabold text-xl text-slate-900">89%</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="bg-slate-900 h-full rounded-full" style="width: 89%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">16 de 18 encuestados destacan el envío automático por cola SMS como clave para evitar abandono.</p>
+            </div>
+          </div>
+
+          
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-soft">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 font-heading font-bold flex items-center justify-center text-sm">
+                  LH
+                </div>
+                <div>
+                  <p class="font-heading font-bold text-sm text-slate-900">Prof. Lucía Huamán</p>
+                  <p class="text-xs text-slate-500">Docente Aula Multigrado • Escuela Rural</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 italic leading-relaxed">
+                “Cuando se iba la luz del generador teníamos miedo de tocar la antena y malograrla. Con el panel solar y los videos cortos en el celular, ahora sí preparamos clases interactivas todas las semanas.”
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-soft">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-heading font-bold flex items-center justify-center text-sm">
+                  VM
+                </div>
+                <div>
+                  <p class="font-heading font-bold text-sm text-slate-900">Valeria Montoya</p>
+                  <p class="text-xs text-slate-500">Especialista en Inversión de Impacto ESG</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 italic leading-relaxed">
+                “Los directorios ya no financian solo fotos de entrega de equipos. Tener desembolsos atados a hitos y un dashboard con uptime real elimina el riesgo de elefantes blancos.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Plan de Ejecución & Sostenibilidad</span>
+          <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            Hoja de Ruta del Piloto (6 Meses)
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-amber-400 transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-heading font-extrabold text-xs">
+                MESES 1 – 2
+              </span>
+              <span class="text-xs font-bold text-slate-400">Hito 1 (40%)</span>
+            </div>
+            <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">
+              Instalación Solar y Despliegue Offline
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Articulación con UGEL, instalación de los 10 kits fotovoltaicos LiFePO4 en las escuelas rurales, entrega de guías plastificadas anti-humedad y carga inicial de la App Offline-First.
+            </p>
+            <div class="flex items-center gap-2 text-xs font-semibold text-amber-700">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Entregable: 10 escuelas energizadas</span>
+            </div>
+          </div>
+
+          
+          <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-emerald-400 transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-heading font-extrabold text-xs">
+                MESES 3 – 4
+              </span>
+              <span class="text-xs font-bold text-slate-400">Hito 2 (30%)</span>
+            </div>
+            <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">
+              Acompañamiento Pedagógico y Telemetría ESG
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Certificación práctica de los docentes rurales mediante cápsulas de 3 minutos, activación de la mesa de soporte remoto (&lt;4 horas) y monitoreo continuo en el Portal ESG.
+            </p>
+            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Entregable: ≥95% uptime y 100% certificados</span>
+            </div>
+          </div>
+
+          
+          <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-slate-900 transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-slate-900 text-white font-heading font-extrabold text-xs">
+                MESES 5 – 6
+              </span>
+              <span class="text-xs font-bold text-slate-400">Hito 3 (30%)</span>
+            </div>
+            <h4 class="font-heading font-bold text-lg text-slate-900 mb-2">
+              Auditoría de Impacto y Escalamiento Regional
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Transferencia de mantenimiento preventivo a comités APAFA, emisión del Reporte ESG Auditado de cierre y activación de la Fase 2 de escalamiento a 50 escuelas con cofinanciamiento local.
+            </p>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Entregable: Memoria ESG y Fase 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  
+  <footer class="bg-slate-950 text-slate-400 pt-14 pb-10 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800/80">
+        
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-amber-400">
+              <i data-lucide="sun" class="w-5 h-5"></i>
+            </div>
+            <span class="font-heading font-extrabold text-lg text-white">
+              Conectados <span class="text-emerald-400">de Verdad</span>
+            </span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md mb-5">
+            Ecosistema de sostenibilidad digital rural que integra energía fotovoltaica autónoma, herramientas pedagógicas Offline-First y telemetría ESG auditada para cerrar la brecha educativa en el Perú.
+          </p>
+          <div class="flex items-center gap-3 text-xs font-semibold text-slate-300">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">ODS 4: Educación de Calidad</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">ODS 7: Energía Limpia</span>
+          </div>
+        </div>
+
+        
+        <div class="md:col-span-3">
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Plataforma</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#propuesta" class="hover:text-emerald-400 transition-colors">Propuesta de Valor</a></li>
+            <li><a href="#dashboard-esg" class="hover:text-emerald-400 transition-colors">Dashboard Web ESG</a></li>
+            <li><a href="#app-docente" class="hover:text-emerald-400 transition-colors">Simulador App Docente</a></li>
+            <li><a href="#calculadora-esg" class="hover:text-emerald-400 transition-colors">Calculadora de Inversión</a></li>
+            <li><a href="#validacion-roadmap" class="hover:text-emerald-400 transition-colors">Validación y Hoja de Ruta</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="md:col-span-4">
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Equipo del Proyecto</h4>
+          <ul class="space-y-2 text-sm text-slate-300 mb-5">
+            <li class="flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Fabrizio C. Andree Pillaca Rios</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Henry Frances Cortez Cedano</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Ronny C. Trinidad Flores</span>
+            </li>
+          </ul>
+          <button onclick="openAllianceModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Agendar Reunión con Inversionistas</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Conectados de Verdad • Proyecto Académico de Innovación Social & Negociación Estratégica (UTP – Sede Ate).</p>
+        <p>Lima, Perú • Estándares de Reportabilidad ESG Auditada</p>
+      </div>
+    </div>
+  </footer>
+
+  
+  
+  
+  <div id="alliance-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-toast">
+      
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <i data-lucide="handshake" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="font-heading font-bold text-lg leading-tight">Alianza de Impacto ESG</h3>
+            <p class="text-xs text-slate-400">Piloto Conectados de Verdad • 6 Meses</p>
+          </div>
+        </div>
+        <button onclick="closeAllianceModal()" aria-label="Cerrar modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      
+      <form id="alliance-form" onsubmit="submitAllianceForm(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tipo de Alianza / Patrocinio</label>
+          <select id="modal-tier-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="Socio Fundador Piloto ($28,000 USD - 10 Escuelas)">Socio Fundador Piloto ($28,000 USD – 10 Escuelas)</option>
+            <option value="Acuerdo Objetivo ($23,500 USD - 10 Escuelas)">Acuerdo Objetivo ($23,500 USD – 10 Escuelas)</option>
+            <option value="Piloto Base ($21,500 USD - 8 Escuelas)">Piloto Base ($21,500 USD – 8 Escuelas)</option>
+            <option value="Aliado Estratégico ($14,000 USD - 5 Escuelas)">Aliado Estratégico ($14,000 USD – 5 Escuelas)</option>
+            <option value="Aliado Semilla ($2,800 USD - 1 Escuela)">Aliado Semilla ($2,800 USD – 1 Escuela)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nombre Completo</label>
+            <input type="text" id="modal-name" required placeholder="Ej. Valeria Montoya" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Organización / Fondo</label>
+            <input type="text" id="modal-org" required placeholder="Ej. Fundación Corporativa" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Correo Corporativo</label>
+          <input type="email" id="modal-email" required placeholder="valeria.montoya@fundacion.org" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Interés Principal de Reportabilidad</label>
+          <textarea id="modal-notes" rows="2" placeholder="Ej. Deseamos Dashboard ESG marca blanca y desembolso por hitos verificables..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeAllianceModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Confirmar Interés ESG</span>
+          </button>
+        </div>
+      </form>
+
+      
+      <div id="alliance-confirmation" class="hidden p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="badge-check" class="w-8 h-8"></i>
+        </div>
+        <h4 class="font-heading text-xl font-extrabold text-slate-900">¡Compromiso Registrado con Éxito!</h4>
+        <p id="confirmation-summary" class="text-sm text-slate-600 leading-relaxed">
+          Hemos generado tu dossier ejecutivo ESG y cronograma de hitos.
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono text-slate-700">
+          Código de Dossier: <strong id="confirmation-code">CDV-ESG-2026</strong>
+        </div>
+        <button onclick="closeAllianceModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors cursor-pointer">
+          Volver a la Plataforma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="esg-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-toast">
+      
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">Certificado de Telemetría Auditada</span>
+            <h3 class="font-heading font-bold text-lg">Reporte Ejecutivo de Impacto ESG</h3>
+          </div>
+        </div>
+        <button onclick="closeEsgReportModal()" aria-label="Cerrar reporte" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <p class="text-xs font-bold uppercase text-slate-400">Alcance Auditado</p>
+            <h4 id="report-school-title" class="font-heading text-xl font-extrabold text-slate-900 mt-0.5">
+              Consolidado Piloto (10 Escuelas Rurales)
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">Periodo: Meses 1 – 6 (2026) • Verificación MQTT & App Offline</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold text-center">
+            ESTADO: VERIFICADO ✓
+          </div>
+        </div>
+
+        
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Uptime Solar</span>
+            <strong id="rep-energy" class="font-heading text-lg font-extrabold text-amber-600">96.4%</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Uso Pedagógico</span>
+            <strong id="rep-ped" class="font-heading text-lg font-extrabold text-emerald-600">84.2%</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Beneficiarios</span>
+            <strong id="rep-students" class="font-heading text-lg font-extrabold text-slate-900">264 alum.</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">CO₂ Evitado</span>
+            <strong id="rep-co2" class="font-heading text-lg font-extrabold text-teal-600">4.8 t</strong>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 space-y-2">
+          <p class="font-bold text-slate-900">Dictamen de Cumplimiento de Hitos:</p>
+          <p>• <strong class="text-emerald-700">Dimensión Ambiental (E):</strong> Sustitución efectiva de generación térmica fósil mediante kits fotovoltaicos LiFePO4 dedicados.</p>
+          <p>• <strong class="text-emerald-700">Dimensión Social (S):</strong> 100% de docentes rurales certificados en competencias digitales multigrado con uso semanal superior al umbral meta del 80%.</p>
+          <p>• <strong class="text-emerald-700">Gobernanza (G):</strong> Trazabilidad automática sin intervención manual mediante registros criptográficos de sesión.</p>
+        </div>
+
+        
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+          <button onclick="downloadCsvReport()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+            <span>Descargar Datos CSV</span>
+          </button>
+          <button onclick="window.print()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <script>
+    
+    
+    
+    const SCHOOLS_DATA = {
+      all: {
+        name: 'Consolidado Piloto (10 Escuelas)',
+        energy: 96.4,
+        pedagogical: 84.2,
+        students: 264,
+        teachers: '18 Docentes Certificados',
+        co2: '4.8 t',
+        hours: '• 1,420 hrs clase',
+        monthlyEnergy: [92.0, 94.5, 95.8, 96.1, 96.9, 96.4],
+        monthlyPedagogical: [64.0, 72.5, 78.0, 81.4, 83.5, 84.2],
+        nodes: [
+          { name: 'I.E. Santa Rosa de Quives', status: 'online', battery: 96, usage: '4.5 hrs' },
+          { name: 'I.E. San Pedro de Casta', status: 'offline', battery: 94, usage: '4.2 hrs' },
+          { name: 'I.E. Huancaya', status: 'online', battery: 98, usage: '4.8 hrs' },
+          { name: 'I.E. Laraos', status: 'offline', battery: 91, usage: '4.0 hrs' },
+          { name: 'I.E. San Mateo', status: 'online', battery: 95, usage: '4.6 hrs' }
+        ]
+      },
+      quives: {
+        name: 'I.E. Santa Rosa de Quives',
+        energy: 97.2,
+        pedagogical: 86.5,
+        students: 32,
+        teachers: '2 Docentes Certificados',
+        co2: '0.54 t',
+        hours: '• 168 hrs clase',
+        monthlyEnergy: [94.0, 95.8, 96.5, 97.0, 97.5, 97.2],
+        monthlyPedagogical: [68.0, 75.0, 81.0, 84.0, 85.8, 86.5],
+        nodes: [
+          { name: 'I.E. Santa Rosa de Quives (Aula A)', status: 'online', battery: 96, usage: '4.6 hrs' },
+          { name: 'I.E. Santa Rosa de Quives (Aula B)', status: 'online', battery: 97, usage: '4.4 hrs' }
+        ]
+      },
+      casta: {
+        name: 'I.E. San Pedro de Casta',
+        energy: 95.8,
+        pedagogical: 82.0,
+        students: 26,
+        teachers: '2 Docentes Certificados',
+        co2: '0.48 t',
+        hours: '• 142 hrs clase',
+        monthlyEnergy: [91.5, 93.8, 95.0, 95.4, 96.0, 95.8],
+        monthlyPedagogical: [60.0, 69.0, 75.5, 79.0, 81.2, 82.0],
+        nodes: [
+          { name: 'I.E. San Pedro de Casta (Nodo Principal)', status: 'offline', battery: 94, usage: '4.2 hrs' }
+        ]
+      },
+      huancaya: {
+        name: 'I.E. Huancaya',
+        energy: 98.1,
+        pedagogical: 88.0,
+        students: 24,
+        teachers: '2 Docentes Certificados',
+        co2: '0.51 t',
+        hours: '• 156 hrs clase',
+        monthlyEnergy: [95.0, 96.5, 97.2, 97.8, 98.3, 98.1],
+        monthlyPedagogical: [70.0, 78.0, 83.5, 86.0, 87.4, 88.0],
+        nodes: [
+          { name: 'I.E. Huancaya (Nodo Central)', status: 'online', battery: 98, usage: '4.8 hrs' }
+        ]
+      },
+      laraos: {
+        name: 'I.E. Laraos',
+        energy: 95.1,
+        pedagogical: 81.0,
+        students: 22,
+        teachers: '1 Docente Certificado',
+        co2: '0.45 t',
+        hours: '• 134 hrs clase',
+        monthlyEnergy: [90.2, 92.8, 94.1, 94.8, 95.3, 95.1],
+        monthlyPedagogical: [58.0, 67.5, 74.0, 78.2, 80.1, 81.0],
+        nodes: [
+          { name: 'I.E. Laraos (Unidocente)', status: 'offline', battery: 91, usage: '4.0 hrs' }
+        ]
+      },
+      sanmateo: {
+        name: 'I.E. San Mateo',
+        energy: 96.6,
+        pedagogical: 85.4,
+        students: 30,
+        teachers: '2 Docentes Certificados',
+        co2: '0.52 t',
+        hours: '• 152 hrs clase',
+        monthlyEnergy: [93.0, 94.9, 95.9, 96.2, 96.8, 96.6],
+        monthlyPedagogical: [65.0, 74.0, 79.5, 82.8, 84.6, 85.4],
+        nodes: [
+          { name: 'I.E. San Mateo (Módulo Multigrado)', status: 'online', battery: 95, usage: '4.6 hrs' }
+        ]
+      }
+    };
+
+    let currentSchoolKey = 'all';
+    let esgChartInstance = null;
+
+    
+    function initEsgChart() {
+      const ctx = document.getElementById('esgEvolutionChart').getContext('2d');
+      const initial = SCHOOLS_DATA.all;
+
+      esgChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6'],
+          datasets: [
+            {
+              label: 'Disponibilidad Energética (%)',
+              data: initial.monthlyEnergy,
+              borderColor: '#F59E0B',
+              backgroundColor: 'rgba(245, 158, 11, 0.12)',
+              borderWidth: 3,
+              pointBackgroundColor: '#F59E0B',
+              pointRadius: 4,
+              tension: 0.35,
+              fill: true
+            },
+            {
+              label: 'Uso Pedagógico Semanal (%)',
+              data: initial.monthlyPedagogical,
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              borderWidth: 3,
+              pointBackgroundColor: '#10B981',
+              pointRadius: 4,
+              tension: 0.35,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              titleFont: { family: 'Plus Jakarta Sans', size: 13 },
+              bodyFont: { family: 'Inter', size: 12 },
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 50,
+              max: 100,
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#64748B',
+                callback: (val) => val + '%'
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Inter', size: 11, weight: '600' },
+                color: '#475569'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function selectSchoolPill(schoolKey) {
+      document.getElementById('school-selector').value = schoolKey;
+      updateDashboardView(schoolKey);
+    }
+
+    function updateDashboardView(schoolKey) {
+      currentSchoolKey = schoolKey;
+      const data = SCHOOLS_DATA[schoolKey] || SCHOOLS_DATA.all;
+
+      
+      document.querySelectorAll('.school-pill').forEach(btn => {
+        if (btn.dataset.school === schoolKey) {
+          btn.className = 'school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'school-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer';
+        }
+      });
+
+      
+      document.getElementById('kpi-energy').textContent = `${data.energy.toFixed(1)}%`;
+      document.getElementById('kpi-energy-bar').style.width = `${data.energy}%`;
+
+      document.getElementById('kpi-pedagogical').textContent = `${data.pedagogical.toFixed(1)}%`;
+      document.getElementById('kpi-pedagogical-bar').style.width = `${data.pedagogical}%`;
+      const diff = (data.pedagogical - 80).toFixed(1);
+      document.getElementById('kpi-pedagogical-trend').textContent = `+${diff}% vs meta`;
+
+      document.getElementById('kpi-students').textContent = data.students;
+      document.getElementById('kpi-teachers-badge').textContent = data.teachers;
+
+      document.getElementById('kpi-co2').textContent = data.co2;
+      document.getElementById('kpi-hours').textContent = data.hours;
+
+      
+      document.getElementById('chart-subtitle').textContent = `Vista: ${data.name}`;
+      if (esgChartInstance) {
+        esgChartInstance.data.datasets[0].data = data.monthlyEnergy;
+        esgChartInstance.data.datasets[1].data = data.monthlyPedagogical;
+        esgChartInstance.update();
+      }
+
+      
+      const tbody = document.getElementById('schools-table-body');
+      tbody.innerHTML = data.nodes.map(node => {
+        const badgeHtml = node.status === 'online'
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> En línea (${node.battery}%)
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+               <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Modo Offline Activo - Batería ${node.battery}%
+             </span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 pr-2 font-semibold text-slate-800 text-xs">${node.name}</td>
+            <td class="py-3 pr-2">${badgeHtml}</td>
+            <td class="py-3 text-right font-bold text-slate-700 text-xs">${node.usage}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    
+    
+    
+    const phoneState = {
+      isOnline: false,
+      activeTab: 'clases',
+      weeklyClassesCount: 3,
+      openedLessonId: null,
+      lessons: [
+        {
+          id: 'mat4',
+          title: 'Matemática Rural 4° Grado',
+          subtitle: 'Fracciones aplicadas a cosecha y comercio local',
+          duration: '3 min guía + fichas',
+          completedCount: 1,
+          content: 'Actividad Offline: Los estudiantes dividen parcelas agrícolas en cuartos y octavos usando tarjetas interactivas descargadas sin consumo de megas.'
+        },
+        {
+          id: 'cyt',
+          title: 'Ciencias y Ambiente',
+          subtitle: 'Ciclo del agua y energía solar en nuestra comunidad',
+          duration: '3 min video H.265',
+          completedCount: 1,
+          content: 'Actividad Offline: Simulación visual de cómo el panel solar de la escuela transforma la radiación en electricidad limpia para el aula.'
+        },
+        {
+          id: 'com',
+          title: 'Comprensión Lectora',
+          subtitle: 'Relatos regionales y producción de textos multigrado',
+          duration: '3 min audio + lectura',
+          completedCount: 1,
+          content: 'Actividad Offline: Lectura guiada con preguntas de inferencia y registro automático de progreso por estudiante.'
+        }
+      ],
+      supportQueue: [] 
+    };
+
+    function showPhoneToast(message, isSuccess = false) {
+      const toast = document.getElementById('phone-toast');
+      const toastMsg = document.getElementById('phone-toast-msg');
+      toastMsg.textContent = message;
+      toast.className = `mx-3 mt-2.5 px-3 py-2 rounded-xl text-xs font-medium shadow-md animate-toast flex items-center gap-2 ${
+        isSuccess ? 'bg-emerald-700 text-white' : 'bg-slate-800 text-white'
+      }`;
+      toast.classList.remove('hidden');
+
+      clearTimeout(window.phoneToastTimer);
+      window.phoneToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    function updatePhoneQueueIndicator() {
+      const pendingCount = phoneState.supportQueue.filter(item => item.status === 'queued').length;
+      const indicator = document.getElementById('phone-queued-indicator');
+      const countEl = document.getElementById('phone-queue-count');
+      const badgeDot = document.getElementById('support-badge-dot');
+
+      if (pendingCount > 0) {
+        indicator.classList.remove('hidden');
+        countEl.textContent = pendingCount;
+        badgeDot.classList.remove('hidden');
+      } else {
+        indicator.classList.add('hidden');
+        badgeDot.classList.add('hidden');
+      }
+    }
+
+    function togglePhoneConnectivity() {
+      phoneState.isOnline = !phoneState.isOnline;
+      const btn = document.getElementById('connectivity-toggle');
+      const dot = document.getElementById('conn-dot');
+      const label = document.getElementById('conn-label');
+
+      if (phoneState.isOnline) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+        label.textContent = 'Conectado / Sincronizado';
+
+        
+        const queuedItems = phoneState.supportQueue.filter(i => i.status === 'queued');
+        if (queuedItems.length > 0) {
+          queuedItems.forEach(item => {
+            item.status = 'sent';
+          });
+          updatePhoneQueueIndicator();
+          showPhoneToast(`¡Conexión detectada! Se enviaron ${queuedItems.length} reporte(s) en cola automáticamente.`, true);
+        } else {
+          showPhoneToast('Enlace satelital activo. Registros sincronizados con Portal ESG.', true);
+        }
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Modo Offline';
+        showPhoneToast('Modo Offline activo: los paquetes y registros se guardan localmente.');
+      }
+
+      renderPhoneScreen();
+    }
+
+    function switchPhoneTab(tabName) {
+      phoneState.activeTab = tabName;
+      document.querySelectorAll('.phone-tab-btn').forEach(btn => {
+        btn.className = 'phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:bg-slate-100 font-semibold text-[11px] transition-colors relative cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = 'phone-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-600 bg-emerald-50 font-bold text-[11px] transition-colors relative cursor-pointer';
+      }
+      renderPhoneScreen();
+    }
+
+    function toggleLessonPreview(lessonId) {
+      phoneState.openedLessonId = phoneState.openedLessonId === lessonId ? null : lessonId;
+      renderPhoneScreen();
+    }
+
+    function markLessonTaught(lessonId) {
+      const lesson = phoneState.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+      lesson.completedCount += 1;
+      phoneState.weeklyClassesCount += 1;
+      document.getElementById('phone-classes-count').textContent = phoneState.weeklyClassesCount;
+
+      if (phoneState.isOnline) {
+        showPhoneToast(`"${lesson.title}" registrada y sincronizada con Dashboard ESG.`, true);
+      } else {
+        showPhoneToast(`"${lesson.title}" guardada localmente (Offline). Se sincronizará al conectar.`);
+      }
+      renderPhoneScreen();
+    }
+
+    function submitPhoneSupport(event) {
+      event.preventDefault();
+      const category = document.getElementById('support-category').value;
+      const desc = document.getElementById('support-desc').value.trim() || 'Verificación preventiva solicitada por docente.';
+
+      const newTicket = {
+        id: 'TCK-' + Math.floor(100 + Math.random() * 900),
+        category,
+        desc,
+        status: phoneState.isOnline ? 'sent' : 'queued',
+        time: 'Ahora'
+      };
+
+      phoneState.supportQueue.unshift(newTicket);
+      updatePhoneQueueIndicator();
+
+      if (phoneState.isOnline) {
+        showPhoneToast(`Ticket ${newTicket.id} enviado a Mesa Técnica (< 4 hrs).`, true);
+      } else {
+        showPhoneToast(`Sin red: Ticket ${newTicket.id} guardado en Cola de Envío Automático.`);
+      }
+
+      renderPhoneScreen();
+    }
+
+    function renderPhoneScreen() {
+      const container = document.getElementById('phone-screen-content');
+
+      if (phoneState.activeTab === 'clases') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Paquetes Pedagógicos</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">100% Descargados</span>
+          </div>
+          ${phoneState.lessons.map(lesson => {
+            const isOpen = phoneState.openedLessonId === lesson.id;
+            return `
+              <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-heading font-bold text-xs text-slate-900">${lesson.title}</h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${lesson.subtitle}</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 flex-shrink-0">
+                    ${lesson.completedCount}x dictada
+                  </span>
+                </div>
+
+                ${isOpen ? `
+                  <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-[11px] text-slate-700 leading-relaxed">
+                    ${lesson.content}
+                  </div>
+                ` : ''}
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="toggleLessonPreview('${lesson.id}')" class="py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-[11px] transition-colors cursor-pointer">
+                    ${isOpen ? 'Cerrar Lección' : 'Abrir Lección'}
+                  </button>
+                  <button onclick="markLessonTaught('${lesson.id}')" class="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition-colors cursor-pointer">
+                    Marcar Dictada ✓
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (phoneState.activeTab === 'energia') {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm text-center">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-2">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i> Sistema Fotovoltaico Óptimo
+            </span>
+            <div class="relative w-28 h-28 mx-auto my-2 flex items-center justify-center rounded-full border-8 border-emerald-500 bg-emerald-50/40">
+              <div>
+                <span class="font-heading text-2xl font-extrabold text-slate-900 block leading-none">94%</span>
+                <span class="text-[10px] font-semibold text-slate-500">Batería LiFePO4</span>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-slate-800 mt-2">Autonomía restante: <span class="text-emerald-600">46 horas</span></p>
+            <p class="text-[11px] text-slate-500">Suficiente para 7 jornadas escolares completas sin sol</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <span class="text-[10px] font-semibold text-slate-400 uppercase block">Generación Solar</span>
+              <span class="font-heading text-base font-extrabold text-amber-600 mt-0.5 block">245 W / 300 W</span>
+              <span class="text-[10px] text-slate-500">Carga MPPT activa</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <span class="text-[10px] font-semibold text-slate-400 uppercase block">Consumo Antena</span>
+              <span class="font-heading text-base font-extrabold text-slate-900 mt-0.5 block">48 W</span>
+              <span class="text-[10px] text-emerald-600 font-semibold">Estable 220V AC</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-[11px] text-amber-900 flex items-start gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+            <span>Protección automática contra sobrecargas activa. No requiere manipulación manual.</span>
+          </div>
+        `;
+      } else if (phoneState.activeTab === 'soporte') {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+            <h4 class="font-heading font-bold text-xs text-slate-900 mb-1">Reportar Incidencia Técnica</h4>
+            <p class="text-[11px] text-slate-500 mb-3">
+              ${phoneState.isOnline
+                ? 'Conectado: tu reporte llegará de inmediato a Lima.'
+                : 'Sin red: se guardará en cola y enviará al reconectar.'}
+            </p>
+            <form onsubmit="submitPhoneSupport(event)" class="space-y-2.5">
+              <select id="support-category" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800">
+                <option value="Intermitencia Antena Satelital">Intermitencia Antena Satelital</option>
+                <option value="Consulta Panel / Inversor Solar">Consulta Panel / Inversor Solar</option>
+                <option value="Ayuda con Contenido Pedagógico">Ayuda con Contenido Pedagógico</option>
+              </select>
+              <textarea id="support-desc" rows="2" placeholder="Describe brevemente lo que ocurre..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800"></textarea>
+              <button type="submit" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer">
+                ${phoneState.isOnline ? 'Enviar Reporte Ahora' : 'Guardar en Cola Automática'}
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wide block">Historial / Cola de Envío</span>
+            ${phoneState.supportQueue.length === 0
+              ? `<p class="text-[11px] text-slate-400 bg-white rounded-xl p-3 border border-slate-200 text-center">No hay incidencias pendientes.</p>`
+              : phoneState.supportQueue.map(ticket => `
+                <div class="bg-white rounded-xl p-2.5 border ${ticket.status === 'queued' ? 'border-amber-300 bg-amber-50/40' : 'border-emerald-200'} text-[11px]">
+                  <div class="flex items-center justify-between font-bold">
+                    <span class="text-slate-900">${ticket.id} • ${ticket.category}</span>
+                    <span class="${ticket.status === 'queued' ? 'text-amber-700' : 'text-emerald-600'}">
+                      ${ticket.status === 'queued' ? '⏳ En Cola' : '✓ Enviado'}
+                    </span>
+                  </div>
+                  <p class="text-slate-500 mt-0.5">${ticket.desc}</p>
+                </div>
+              `).join('')
+            }
+          </div>
+        `;
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    
+    
+    
+    let calcState = {
+      schools: 10,
+      investment: 28000,
+      tierName: 'Socio Fundador Piloto'
+    };
+
+    function handleSliderChange(val) {
+      const schools = parseInt(val, 10);
+      const investment = schools * 2800;
+      updateCalculatorUI(schools, investment);
+    }
+
+    function setCalculatorSchools(schools, customInvestment) {
+      document.getElementById('schools-slider').value = schools;
+      updateCalculatorUI(schools, customInvestment);
+    }
+
+    function updateCalculatorUI(schools, investment) {
+      const students = Math.round(schools * 26.4);
+      const co2 = (schools * 0.48).toFixed(2);
+
+      let tierName = 'Aliado Semilla ESG';
+      let perkText = 'Incluye certificado anual de impacto social y reporte de huella de carbono evitada.';
+
+      if (investment >= 23500) {
+        tierName = 'Socio Fundador Piloto';
+        perkText = 'Incluye Dashboard ESG Marca Blanca + Derecho preferente Fase 2 (50 escuelas).';
+      } else if (investment >= 14000) {
+        tierName = 'Aliado Estratégico ESG';
+        perkText = 'Incluye acceso ejecutivo al Portal ESG en tiempo real y reportes trimestrales PDF.';
+      }
+
+      calcState = { schools, investment, tierName };
+
+      document.getElementById('calc-schools-display').textContent = `${schools} ${schools === 1 ? 'Escuela' : 'Escuelas'}`;
+      document.getElementById('calc-investment').textContent = `$${investment.toLocaleString('en-US')}`;
+      document.getElementById('calc-schools-card').textContent = schools;
+      document.getElementById('calc-students').textContent = students;
+      document.getElementById('calc-co2').textContent = `${co2} t`;
+      document.getElementById('calc-tier-name').textContent = tierName;
+      document.getElementById('calc-perk-text').innerHTML = perkText;
+    }
+
+    
+    
+    
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function openAllianceModal() {
+      document.getElementById('alliance-form').classList.remove('hidden');
+      document.getElementById('alliance-confirmation').classList.add('hidden');
+      const modal = document.getElementById('alliance-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openPrefilledAllianceModal() {
+      openAllianceModal();
+      const select = document.getElementById('modal-tier-select');
+      const notes = document.getElementById('modal-notes');
+
+      if (calcState.investment === 21500) {
+        select.value = 'Piloto Base ($21,500 USD - 8 Escuelas)';
+      } else if (calcState.investment === 23500) {
+        select.value = 'Acuerdo Objetivo ($23,500 USD - 10 Escuelas)';
+      } else if (calcState.investment >= 28000) {
+        select.value = 'Socio Fundador Piloto ($28,000 USD - 10 Escuelas)';
+      } else if (calcState.schools >= 5) {
+        select.value = 'Aliado Estratégico ($14,000 USD - 5 Escuelas)';
+      } else {
+        select.value = 'Aliado Semilla ($2,800 USD - 1 Escuela)';
+      }
+
+      notes.value = `Interés en patrocinar ${calcState.schools} escuela(s) rural(es) por $${calcState.investment.toLocaleString('en-US')} USD (${calcState.tierName}) bajo esquema de hitos verificables.`;
+    }
+
+    function closeAllianceModal() {
+      const modal = document.getElementById('alliance-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAllianceForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const org = document.getElementById('modal-org').value.trim();
+      const tier = document.getElementById('modal-tier-select').value;
+
+      const randomCode = 'CDV-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('confirmation-code').textContent = randomCode;
+      document.getElementById('confirmation-summary').innerHTML = `
+        Gracias, <strong>${name}</strong> (${org}). Hemos registrado tu solicitud para la modalidad <strong>${tier}</strong>. Nuestro equipo te enviará el acuerdo marco y acceso demo al Portal ESG.
+      `;
+
+      document.getElementById('alliance-form').classList.add('hidden');
+      document.getElementById('alliance-confirmation').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openEsgReportModal() {
+      const data = SCHOOLS_DATA[currentSchoolKey] || SCHOOLS_DATA.all;
+      document.getElementById('report-school-title').textContent = data.name;
+      document.getElementById('rep-energy').textContent = `${data.energy.toFixed(1)}%`;
+      document.getElementById('rep-ped').textContent = `${data.pedagogical.toFixed(1)}%`;
+      document.getElementById('rep-students').textContent = `${data.students} alum.`;
+      document.getElementById('rep-co2').textContent = data.co2;
+
+      const modal = document.getElementById('esg-report-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeEsgReportModal() {
+      const modal = document.getElementById('esg-report-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadCsvReport() {
+      const data = SCHOOLS_DATA[currentSchoolKey] || SCHOOLS_DATA.all;
+      const csvRows = [
+        ['Proyecto', 'Alcance', 'Disponibilidad Energetica (%)', 'Uso Pedagogico Semanal (%)', 'Estudiantes Beneficiados', 'CO2 Evitado'],
+        ['Conectados de Verdad', data.name, data.energy, data.pedagogical, data.students, data.co2]
+      ];
+      const csvString = csvRows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Reporte_ESG_ConectadosDeVerdad_${currentSchoolKey}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    
+    window.addEventListener('click', (e) => {
+      const allianceModal = document.getElementById('alliance-modal');
+      const reportModal = document.getElementById('esg-report-modal');
+      if (e.target === allianceModal) closeAllianceModal();
+      if (e.target === reportModal) closeEsgReportModal();
+    });
+
+    
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initEsgChart();
+      updateDashboardView('all');
+      renderPhoneScreen();
+      updateCalculatorUI(10, 28000);
+    });
+  </script>
+</body>
+</html>
