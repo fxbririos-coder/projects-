@@ -102,10 +102,10 @@ main{max-width:1200px;padding:40px 32px 64px}h1{font-family:'Playfair Display',G
 
 <section id="v1">
 <div class="sectionhead"><h2>Mis prendas</h2><p>Añade y organiza las piezas de tu armario.</p></div><div class="row toolbar">
-<select id="cat"><option>Polo</option><option>jean/short</option><option>Vestido</option><option>Abrigo</option><option>Zapatos</option><option>Accesorio</option></select>
+<select id="cat"><option value="Superior">Polo</option><option value="Inferior">Jean/Short</option><option>Vestido</option><option>Abrigo</option><option>Zapatos</option><option>Accesorio</option></select>
 <input id="file" type="file" accept="image/*" multiple class="hide">
 <button class="btn" id="add">+ Añadir prenda (foto)</button>
-<select id="filt"><option value="">Todas</option><option>Polo</option><option>Jean/Short</option><option>Vestido</option><option>Abrigo</option><option>Zapatos</option><option>Accesorio</option></select>
+<select id="filt"><option value="">Todas</option><option value="Superior">Polo</option><option value="Inferior">Jean/Short</option><option>Vestido</option><option>Abrigo</option><option>Zapatos</option><option>Accesorio</option></select>
 </div>
 <div id="grid" class="grid"></div>
 </section>
@@ -114,7 +114,8 @@ main{max-width:1200px;padding:40px 32px 64px}h1{font-family:'Playfair Display',G
 <div class="try">
 <div>
 <div id="stage"><div class="ph" id="ph">Sube una foto tuya de cuerpo entero para empezar</div></div>
-<div class="row" style="margin-top:12px;justify-content:center"><input id="mefile" type="file" accept="image/*" class="hide"><button class="btn" id="mebtn">Mi foto</button><button class="btn sec" id="clear">Quitar prendas</button></div>
+<div class="row" style="margin-top:12px;justify-content:center"><input id="mefile" type="file" accept="image/*" class="hide"><button class="btn" id="mebtn">Mi foto</button><button class="btn sec" id="fit">Ajustar a mi cuerpo</button><button class="btn sec" id="clear">Quitar prendas</button></div>
+<p id="posest" class="sm" style="text-align:center;margin:-6px 0 12px"></p>
 <div class="row" style="justify-content:center"><button class="btn" id="rnd">Sorpréndeme</button><button class="btn" id="dl">Descargar look</button></div>
 <div class="row"><input id="oname" placeholder="Nombre del outfit" maxlength="30"><button class="btn" id="osave">Guardar outfit</button></div>
 <div id="result" class="panel hide"><img id="resimg" alt="Tu look" style="width:100%;border-radius:12px"><p class="sm" style="margin:8px 0 0">Si no se descargó, mantén presionada la imagen para guardarla.</p></div>
@@ -150,6 +151,7 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),BK=sb.storage.from('wa
 (async function(){
 const $=i=>document.getElementById(i);
 let me=null,P={},items=[],outfits=[],layers=[],sel=null,mode='login',avBlob=null,tt;
+const LB={Superior:'Polo',Inferior:'Jean/Short'};
 const ZY={Superior:36,Inferior:64,Vestido:50,Abrigo:38,Zapatos:90,Accesorio:18},DS={Superior:150,Inferior:140,Vestido:170,Abrigo:160,Zapatos:90,Accesorio:60};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),6000)};
 const msg=t=>{$('msg').textContent=t};
@@ -215,22 +217,22 @@ e.target.value='';$('filt').value='';renderGrid();if(ok)toast('Listo ✓')};
 $('filt').onchange=renderGrid;
 function renderGrid(){updateCounts();const g=$('grid'),f=$('filt').value,l=items.filter(i=>!f||i.cat==f);g.innerHTML='';
 if(!l.length){g.className='';if(f&&items.length){g.innerHTML='<div class="empty">No hay prendas en esta categoría.</div>';return}g.innerHTML='<div class="empty">Tu armario está vacío.<br>Pulsa «Añadir prenda» para subir tu primera foto.</div>';return}
-g.className='grid';l.forEach(it=>{const d=document.createElement('div');d.className='item';d.innerHTML='<img alt="Prenda"><div class="m"><span class="tag"></span><button class="x" title="Eliminar">✕</button></div>';d.querySelector('img').src=it.src;d.querySelector('.tag').textContent=it.cat;
+g.className='grid';l.forEach(it=>{const d=document.createElement('div');d.className='item';d.innerHTML='<img alt="Prenda"><div class="m"><span class="tag"></span><button class="x" title="Eliminar">✕</button></div>';d.querySelector('img').src=it.src;d.querySelector('.tag').textContent=LB[it.cat]||it.cat;
 d.querySelector('.x').onclick=async()=>{await sb.from('items').delete().eq('id',it.id);await BK.remove([it.path]);items=items.filter(x=>x!==it);renderGrid()};g.appendChild(d)})}
 function renderPick(){const p=$('pick');p.innerHTML='';if(!items.length){p.innerHTML='<div class="empty" style="grid-column:1/-1">Primero añade prendas en tu armario.</div>';return}
-items.forEach(it=>{const im=document.createElement('img');im.src=it.src;im.title=it.cat;im.onclick=()=>addLayer(it);p.appendChild(im)})}
+items.forEach(it=>{const im=document.createElement('img');im.src=it.src;im.title=LB[it.cat]||it.cat;im.onclick=()=>addLayer(it);p.appendChild(im)})}
 
 /* PROBADOR */
 $('mebtn').onclick=()=>$('mefile').click();
 $('mefile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const path=me.id+'/me.jpg';if(await putFile(path,await shrink(f,900))){await sb.from('profiles').update({me_path:path}).eq('id',me.id);P.me_path=path;P.meSrc=await sign(path);showMe()}e.target.value=''};
-function showMe(){const st=$('stage'),o=st.querySelector('img.me');if(o)o.remove();if(P.meSrc){$('ph').classList.add('hide');const im=document.createElement('img');im.className='me';im.src=P.meSrc;st.insertBefore(im,st.firstChild)}else $('ph').classList.remove('hide')}
+function showMe(){const st=$('stage'),o=st.querySelector('img.me');if(o)o.remove();if(P.meSrc){$('ph').classList.add('hide');const im=document.createElement('img');im.className='me';im.src=P.meSrc;st.insertBefore(im,st.firstChild)}else $('ph').classList.remove('hide');PD=detectPose()}
 function addLayer(it,o){if(!P.meSrc){toast('Primero sube tu foto con «Mi foto».');return}
 const im=document.createElement('img');im.src=it.src;im.className='lay';im.draggable=false;
 const L={el:im,id:it.id,x:o?o.x:50,y:o?o.y:(ZY[it.cat]||50),s:o?o.s:(DS[it.cat]||100),r:o?o.r:0,m:o?o.m:true};layers.push(L);$('stage').appendChild(im);apply(L);
 im.addEventListener('pointerdown',e=>{e.preventDefault();select(L);const st=$('stage').getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=L.x,oy=L.y;im.setPointerCapture(e.pointerId);
 im.onpointermove=ev=>{L.x=Math.max(0,Math.min(100,ox+(ev.clientX-sx)/st.width*100));L.y=Math.max(0,Math.min(100,oy+(ev.clientY-sy)/st.height*100));apply(L)};
 im.onpointerup=()=>{im.onpointermove=null}});
-select(L)}
+select(L);if(!o)fitLayer(L,it)}
 function apply(L){const e=L.el;e.style.left=L.x+'%';e.style.top=L.y+'%';e.style.width=(L.s*0.3)+'%';e.style.transform='translate(-50%,-50%) rotate('+L.r+'deg)';e.style.mixBlendMode=L.m?'multiply':'normal'}
 function select(L){sel=L;layers.forEach(l=>l.el.classList.toggle('sel',l===L));$('nosel').classList.toggle('hide',!!L);$('sel').classList.toggle('hide',!L);if(L){$('sz').value=L.s;$('rt').value=L.r;$('mul').checked=L.m}}
 function clearLayers(){layers.forEach(l=>l.el.remove());layers=[];select(null)}
@@ -250,7 +252,7 @@ if(!items.length)return toast('Añade prendas a tu armario primero.');
 clearLayers();const v=rnd('Vestido'),set=(v&&Math.random()<.4)?[v]:[rnd('Superior'),rnd('Inferior')];
 set.push(rnd('Zapatos'));if(Math.random()<.35)set.push(rnd('Abrigo'));
 set.filter(Boolean).forEach(i=>addLayer(i));
-if(!layers.length)toast('Necesitas prendas Superior, Inferior o Vestido.');else select(null)};
+if(!layers.length)toast('Necesitas prendas Polo, Jean/Short o Vestido.');else select(null)};
 
 /* OUTFITS */
 $('osave').onclick=async()=>{if(!layers.length)return toast('Agrega prendas al probador primero.');
@@ -277,6 +279,38 @@ for(const L of layers){const it=find(L.id);if(!it)continue;const im=await imgLoa
 const lw=W*L.s*0.003,lh=lw*im.height/im.width;x.save();x.translate(W*L.x/100,H*L.y/100);x.rotate(L.r*Math.PI/180);x.globalCompositeOperation=L.m?'multiply':'source-over';x.drawImage(im,-lw/2,-lh/2,lw,lh);x.restore()}
 c.toBlob(b=>{const u=URL.createObjectURL(b);$('resimg').src=u;$('result').classList.remove('hide');const a=document.createElement('a');a.href=u;a.download='mi-look.jpg';a.click()},'image/jpeg',.92)};
 
+/* DETECTOR DE CUERPO */
+let PL=null,PD=Promise.resolve();
+const setPose=t=>{$('posest').textContent=t};
+const mid=(a,b)=>(a+b)/2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+async function getPL(){if(PL)return PL;const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',M=await import(V+'/vision_bundle.mjs'),f=await M.FilesetResolver.forVisionTasks(V+'/wasm');
+PL=await M.PoseLandmarker.createFromOptions(f,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'IMAGE',numPoses:1});return PL}
+async function detectPose(){
+P.pose=null;if(!P.meSrc){setPose('');return}
+const src=P.meSrc;setPose('Detectando tu cuerpo… (la primera vez tarda unos segundos)');
+try{const img=await imgLoad(src),pl=await getPL(),r=pl.detect(img),lm=r.landmarks&&r.landmarks[0];
+if(src!==P.meSrc)return;
+if(!lm||[11,12,23,24].some(i=>(lm[i].visibility||0)<.4)){setPose('No se detectó tu cuerpo. Usa una foto de frente, con hombros y caderas visibles y buena luz.');return}
+const W=300,H=400,k=Math.max(W/img.naturalWidth,H/img.naturalHeight),w2=img.naturalWidth*k,h2=img.naturalHeight*k,ox=(W-w2)/2,oy=(H-h2)/2;
+const pt=i=>({x:(ox+lm[i].x*w2)/W*100,y:(oy+lm[i].y*h2)/H*100,v:lm[i].visibility||0});
+const p={sL:pt(11),sR:pt(12),hL:pt(23),hR:pt(24),kL:pt(25),kR:pt(26),aL:pt(27),aR:pt(28),fL:pt(31),fR:pt(32)};
+const hy=mid(p.hL.y,p.hR.y),torso=hy-mid(p.sL.y,p.sR.y);
+if(p.kL.v<.4||p.kR.v<.4){p.kL.y=p.kR.y=hy+torso*.95}
+if(p.aL.v<.4||p.aR.v<.4){p.aL.y=p.aR.y=hy+torso*1.9;p.fL.y=p.fR.y=p.aL.y+torso*.1;p.aL.x=p.hL.x;p.aR.x=p.hR.x}
+P.pose=p;setPose('Cuerpo detectado ✓ Las prendas se ajustan solas.')
+}catch(e){setPose('No se pudo cargar el detector de cuerpo. Puedes ajustar las prendas a mano.')}}
+async function fitLayer(L,it){await PD;const p=P.pose;if(!p)return;const im=await imgLoad(it.src);if(!im)return;
+const asp=im.naturalHeight/im.naturalWidth,K=.75,wH=h=>h/(asp*K),hW=w=>w*asp*K;
+const sw=Math.abs(p.sL.x-p.sR.x),sy=mid(p.sL.y,p.sR.y),sx=mid(p.sL.x,p.sR.x),hy=mid(p.hL.y,p.hR.y),hx=mid(p.hL.x,p.hR.x),hw=Math.abs(p.hL.x-p.hR.x),torso=hy-sy,ky=mid(p.kL.y,p.kR.y),ay=mid(p.aL.y,p.aR.y);
+let w,x,y,r=0;const c=it.cat,fromTop=(w0,top,cx)=>{x=cx;y=top+hW(w0)/2};
+if(c=='Superior'||c=='Abrigo'){const big=c=='Abrigo';w=(sw*(big?1.9:1.55)+wH(torso*(big?1.6:1.25)))/2;fromTop(w,sy-torso*.12,sx);
+const a=p.sL.x<p.sR.x?[p.sL,p.sR]:[p.sR,p.sL];r=clamp(Math.atan2((a[1].y-a[0].y)*4,(a[1].x-a[0].x)*3)*180/Math.PI,-25,25)}
+else if(c=='Inferior'){w=(hw*1.9+wH((ay-hy)*1.08))/2;fromTop(w,hy-torso*.08,hx)}
+else if(c=='Vestido'){const top=sy-torso*.12,bot=ky+(ay-ky)*.1;w=(sw*1.6+wH(bot-top))/2;fromTop(w,top,sx)}
+else if(c=='Zapatos'){w=Math.max(14,Math.abs(p.aL.x-p.aR.x)+hw);x=mid(p.aL.x,p.aR.x);y=mid(p.fL.y,p.fR.y)-hW(w)*.3}
+else{w=sw*.8;x=sx;y=sy-torso*.05}
+L.s=clamp(w/.3,20,250);L.x=clamp(x,0,100);L.y=clamp(y,0,100);L.r=r;apply(L);if(sel===L)select(L)}
+$('fit').onclick=async()=>{if(!layers.length)return toast('Agrega prendas primero.');await PD;if(!P.pose)return toast('Aún no se detecta tu cuerpo en la foto.');for(const L of layers){const it=find(L.id);if(it)await fitLayer(L,it)}toast('Prendas ajustadas ✓')};
 /* INICIO */
 const s=await sb.auth.getSession();
 if(s.data.session){me=s.data.session.user;await enter()}else $('auth').classList.remove('hide');
